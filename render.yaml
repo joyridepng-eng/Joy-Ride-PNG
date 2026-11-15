@@ -6,6 +6,8 @@ services:
     buildCommand: npm install && npm run build
     startCommand: npm run deploy:start
     envVars:
+      - key: CORS_ORIGINS
+        value: https://joy-ride-rider-web.onrender.com,https://joy-ride-driver-web.onrender.com
       - key: DATABASE_URL
         sync: false
       - key: ADMIN_JWT_SECRET
@@ -15,3 +17,33 @@ services:
       - key: DRIVER_JWT_SECRET
         sync: false
     plan: free
+  - type: web
+    name: joy-ride-rider-web
+    runtime: static
+    rootDir: joy-ride-rider-app
+    buildCommand: npm ci --include=dev && npm run build:web
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: EXPO_NO_DOTENV
+        value: "1"
+      - key: EXPO_PUBLIC_API_BASE_URL
+        value: https://joy-ride-png.onrender.com
+  - type: web
+    name: joy-ride-driver-web
+    runtime: static
+    rootDir: joy-ride-driver-app
+    buildCommand: npm ci --include=dev && npm run build:web
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: EXPO_NO_DOTENV
+        value: "1"
+      - key: EXPO_PUBLIC_API_BASE_URL
+        value: https://joy-ride-png.onrender.com
