@@ -63,6 +63,13 @@ export default function AdminLoginScreen() {
         style={styles.keyboardContainer}
         behavior={Platform.OS === "ios" ? "padding" : undefined}
       >
+        <View pointerEvents="none" style={styles.watermarkLayer}>
+          <Image
+            contentFit="contain"
+            source={require("../assets/images/joyride-watermark.png")}
+            style={styles.watermarkImage}
+          />
+        </View>
         <ScrollView
           contentContainerStyle={styles.scrollContent}
           keyboardShouldPersistTaps="handled"
@@ -176,6 +183,16 @@ const styles = StyleSheet.create({
   keyboardContainer: {
     flex: 1,
   },
+  watermarkLayer: {
+    ...StyleSheet.absoluteFillObject,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  watermarkImage: {
+    width: "100%",
+    height: "55%",
+    opacity: 0.22,
+  },
   scrollContent: {
     flexGrow: 1,
     justifyContent: "center",
@@ -189,7 +206,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: "#e2e8f0",
     borderRadius: 12,
-    backgroundColor: "#ffffff",
+    backgroundColor: "rgba(255, 255, 255, 0.92)",
     boxShadow: "0 4px 20px rgba(0, 0, 0, 0.05)",
     elevation: 2,
   },

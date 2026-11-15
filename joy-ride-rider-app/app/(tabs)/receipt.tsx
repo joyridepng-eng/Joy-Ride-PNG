@@ -314,7 +314,6 @@ const styles = StyleSheet.create({
     flexGrow: 1,
     padding: 16,
     paddingTop: 48,
-    backgroundColor: "#f8fafc",
   },
 
   title: {

@@ -262,7 +262,7 @@ export default function AssignDriverScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { padding: 24, paddingBottom: 48, backgroundColor: "#f8fafc" },
+  container: { padding: 24, paddingBottom: 48 },
   title: { marginTop: 24, fontSize: 28, fontWeight: "900", color: "#0f172a" },
   subtitle: { fontSize: 16, color: "#475569", marginVertical: 12 },
   heading: { fontSize: 17, fontWeight: "800", color: "#0f172a", marginBottom: 6 },

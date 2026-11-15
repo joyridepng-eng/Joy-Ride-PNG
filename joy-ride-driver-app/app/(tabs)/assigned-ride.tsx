@@ -589,7 +589,6 @@ const styles = StyleSheet.create({
   container: {
     padding: 12,
     paddingBottom: 24,
-    backgroundColor: "#f8fafc",
   },
   title: {
     fontSize: 26,

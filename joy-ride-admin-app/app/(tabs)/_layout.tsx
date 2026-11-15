@@ -1,5 +1,6 @@
 import { Tabs } from "expo-router";
 import Feather from "@expo/vector-icons/Feather";
+import { Image } from "expo-image";
 import React, { useCallback, useEffect, useState } from "react";
 import { AppState, StyleSheet, View } from "react-native";
 
@@ -72,118 +73,142 @@ export default function TabLayout() {
   }, [refreshUnreadCount]);
 
   return (
-    <Tabs
-      screenOptions={{
-        tabBarActiveTintColor: "#2563eb",
-        tabBarInactiveTintColor: "#64748b",
-        headerShown: false,
-        tabBarButton: HapticTab,
-        tabBarHideOnKeyboard: true,
-        tabBarStyle: styles.tabBar,
-        tabBarItemStyle: styles.tabBarItem,
-        tabBarIconStyle: styles.tabBarIcon,
-        tabBarLabelStyle: styles.tabBarLabel,
-      }}
-    >
-      <Tabs.Screen
-        name="index"
-        options={{
-          title: "Home",
-          tabBarIcon: ({ color, focused }) => (
-            <TabBarIcon name="home" color={color} focused={focused} />
-          ),
+    <View style={styles.screen}>
+      <View pointerEvents="none" style={styles.watermarkLayer}>
+        <Image
+          contentFit="contain"
+          source={require("../../assets/images/joyride-watermark.png")}
+          style={styles.watermarkImage}
+        />
+      </View>
+      <Tabs
+        screenOptions={{
+          tabBarActiveTintColor: "#2563eb",
+          tabBarInactiveTintColor: "#64748b",
+          headerShown: false,
+          tabBarButton: HapticTab,
+          tabBarHideOnKeyboard: true,
+          tabBarStyle: styles.tabBar,
+          tabBarItemStyle: styles.tabBarItem,
+          tabBarIconStyle: styles.tabBarIcon,
+          tabBarLabelStyle: styles.tabBarLabel,
+          sceneStyle: { backgroundColor: "transparent" },
         }}
-      />
+      >
+        <Tabs.Screen
+          name="index"
+          options={{
+            title: "Home",
+            tabBarIcon: ({ color, focused }) => (
+              <TabBarIcon name="home" color={color} focused={focused} />
+            ),
+          }}
+        />
 
-      <Tabs.Screen
-        name="live-fleet"
-        options={{
-          title: "Live Fleet",
-          tabBarIcon: ({ color, focused }) => (
-            <TabBarIcon name="map-pin" color={color} focused={focused} />
-          ),
-        }}
-      />
+        <Tabs.Screen
+          name="live-fleet"
+          options={{
+            title: "Live Fleet",
+            tabBarIcon: ({ color, focused }) => (
+              <TabBarIcon name="map-pin" color={color} focused={focused} />
+            ),
+          }}
+        />
 
-      <Tabs.Screen
-        name="notifications"
-        options={{
-          title: "Inbox",
-          tabBarBadge:
-            unreadCount > 0
-              ? unreadCount > 99
-                ? "99+"
-                : unreadCount
-              : undefined,
-          tabBarBadgeStyle: {
-            backgroundColor: "#dc2626",
-            color: "#ffffff",
-          },
-          tabBarIcon: ({ color, focused }) => (
-            <TabBarIcon name="inbox" color={color} focused={focused} />
-          ),
-        }}
-      />
+        <Tabs.Screen
+          name="notifications"
+          options={{
+            title: "Inbox",
+            tabBarBadge:
+              unreadCount > 0
+                ? unreadCount > 99
+                  ? "99+"
+                  : unreadCount
+                : undefined,
+            tabBarBadgeStyle: {
+              backgroundColor: "#dc2626",
+              color: "#ffffff",
+            },
+            tabBarIcon: ({ color, focused }) => (
+              <TabBarIcon name="inbox" color={color} focused={focused} />
+            ),
+          }}
+        />
 
-      <Tabs.Screen
-        name="explore"
-        options={{
-          title: "Explore",
-          tabBarIcon: ({ color, focused }) => (
-            <TabBarIcon name="compass" color={color} focused={focused} />
-          ),
-        }}
-      />
+        <Tabs.Screen
+          name="explore"
+          options={{
+            title: "Explore",
+            tabBarIcon: ({ color, focused }) => (
+              <TabBarIcon name="compass" color={color} focused={focused} />
+            ),
+          }}
+        />
 
-      <Tabs.Screen name="emergencies" options={{ href: null }} />
-      <Tabs.Screen name="feedback" options={{ href: null }} />
+        <Tabs.Screen name="emergencies" options={{ href: null }} />
+        <Tabs.Screen name="feedback" options={{ href: null }} />
 
-      <Tabs.Screen
-        name="fleet-registry"
-        options={{
-          href: null,
-        }}
-      />
+        <Tabs.Screen
+          name="fleet-registry"
+          options={{
+            href: null,
+          }}
+        />
 
-      <Tabs.Screen
-        name="requested-rides"
-        options={{
-          href: null,
-        }}
-      />
+        <Tabs.Screen
+          name="requested-rides"
+          options={{
+            href: null,
+          }}
+        />
 
-      <Tabs.Screen
-        name="assign-driver"
-        options={{
-          href: null,
-        }}
-      />
+        <Tabs.Screen
+          name="assign-driver"
+          options={{
+            href: null,
+          }}
+        />
 
-      <Tabs.Screen
-        name="ride-operations"
-        options={{
-          href: null,
-        }}
-      />
+        <Tabs.Screen
+          name="ride-operations"
+          options={{
+            href: null,
+          }}
+        />
 
-      <Tabs.Screen
-        name="settlements"
-        options={{
-          href: null,
-        }}
-      />
+        <Tabs.Screen
+          name="settlements"
+          options={{
+            href: null,
+          }}
+        />
 
-      <Tabs.Screen
-        name="trip-audit"
-        options={{
-          href: null,
-        }}
-      />
-    </Tabs>
+        <Tabs.Screen
+          name="trip-audit"
+          options={{
+            href: null,
+          }}
+        />
+      </Tabs>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
+  screen: {
+    flex: 1,
+    backgroundColor: "#f8fafc",
+  },
+  watermarkLayer: {
+    ...StyleSheet.absoluteFillObject,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  watermarkImage: {
+    width: "100%",
+    height: "55%",
+    opacity: 0.22,
+  },
   tabBar: {
     height: 72,
     paddingTop: 7,

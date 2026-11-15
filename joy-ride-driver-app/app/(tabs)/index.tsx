@@ -38,59 +38,68 @@ export default function DriverHomeScreen() {
   }
 
   return (
-    <ScrollView contentContainerStyle={styles.container}>
-      <Text style={styles.logo}>Joy Ride Driver</Text>
+    <View style={styles.screen}>
+      <ScrollView contentContainerStyle={styles.container}>
+        <Text style={styles.logo}>Joy Ride Driver</Text>
 
-      <Text style={styles.title}>Welcome, {session.driver.fullName}</Text>
+        <Text style={styles.title}>Welcome, {session.driver.fullName}</Text>
 
-      <View style={styles.card}>
-        <TouchableOpacity
-          style={styles.primaryButton}
-          onPress={() => router.push("/assigned-ride")}
-        >
-          <Text style={styles.primaryButtonText}>My Ride</Text>
-        </TouchableOpacity>
+        <View style={styles.card}>
+          <TouchableOpacity
+            style={styles.primaryButton}
+            onPress={() => router.push("/assigned-ride")}
+          >
+            <Text style={styles.primaryButtonText}>My Ride</Text>
+          </TouchableOpacity>
 
-        <TouchableOpacity
-          style={styles.secondaryButton}
-          onPress={() => router.push("/availability")}
-        >
-          <Text style={styles.secondaryButtonText}>Availability</Text>
-        </TouchableOpacity>
+          <TouchableOpacity
+            style={styles.secondaryButton}
+            onPress={() => router.push("/availability")}
+          >
+            <Text style={styles.secondaryButtonText}>Availability</Text>
+          </TouchableOpacity>
 
-        <TouchableOpacity
-          accessibilityRole="button"
-          style={styles.secondaryButton}
-          onPress={() => router.push("/daily-takings")}
-        >
-          <Text style={styles.secondaryButtonText}>Takings</Text>
-        </TouchableOpacity>
+          <TouchableOpacity
+            accessibilityRole="button"
+            style={styles.secondaryButton}
+            onPress={() => router.push("/daily-takings")}
+          >
+            <Text style={styles.secondaryButtonText}>Takings</Text>
+          </TouchableOpacity>
 
-        <TouchableOpacity
-          style={[styles.signOutButton, isSigningOut && styles.disabledButton]}
-          disabled={isSigningOut}
-          onPress={() => void handleSignOut()}
-        >
-          {isSigningOut ? (
-            <ActivityIndicator color="#b91c1c" />
-          ) : (
-            <Text style={styles.signOutButtonText}>Sign Out</Text>
-          )}
-        </TouchableOpacity>
+          <TouchableOpacity
+            style={[
+              styles.signOutButton,
+              isSigningOut && styles.disabledButton,
+            ]}
+            disabled={isSigningOut}
+            onPress={() => void handleSignOut()}
+          >
+            {isSigningOut ? (
+              <ActivityIndicator color="#b91c1c" />
+            ) : (
+              <Text style={styles.signOutButtonText}>Sign Out</Text>
+            )}
+          </TouchableOpacity>
 
-        {message ? <Text style={styles.errorMessage}>{message}</Text> : null}
-      </View>
-    </ScrollView>
+          {message ? <Text style={styles.errorMessage}>{message}</Text> : null}
+        </View>
+      </ScrollView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
+  screen: {
+    flex: 1,
+    backgroundColor: "transparent",
+  },
   loadingContainer: {
     flex: 1,
     alignItems: "center",
     justifyContent: "center",
     gap: 12,
-    backgroundColor: "#f8fafc",
+    backgroundColor: "transparent",
   },
   loadingText: {
     color: "#475569",
@@ -101,7 +110,6 @@ const styles = StyleSheet.create({
     flexGrow: 1,
     padding: 24,
     justifyContent: "center",
-    backgroundColor: "#f8fafc",
   },
   logo: {
     fontSize: 36,

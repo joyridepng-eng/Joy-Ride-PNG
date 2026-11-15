@@ -246,7 +246,6 @@ export default function RideOperationsScreen() {
 const styles = StyleSheet.create({
   container: {
     padding: 24,
-    backgroundColor: "#f8fafc",
   },
   title: {
     fontSize: 30,

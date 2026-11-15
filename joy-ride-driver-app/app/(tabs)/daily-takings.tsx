@@ -552,7 +552,6 @@ const styles = StyleSheet.create({
     padding: 20,
     paddingTop: 42,
     paddingBottom: 48,
-    backgroundColor: "#f8fafc",
   },
   title: {
     color: "#0f172a",

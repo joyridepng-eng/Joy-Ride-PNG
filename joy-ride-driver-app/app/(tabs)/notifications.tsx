@@ -379,7 +379,6 @@ export default function DriverNotificationsScreen() {
 const styles = StyleSheet.create({
   screen: {
     flex: 1,
-    backgroundColor: "#f1f5f9",
   },
   container: {
     width: "100%",

@@ -2,15 +2,18 @@ import { RiderAuthenticationError } from "@/services/rider-auth";
 import { useRiderAuth } from "@/contexts/rider-auth-context";
 import { router } from "expo-router";
 import type { Href } from "expo-router";
-import { useState } from "react";
+import { Image } from "expo-image";
+import { useRef, useState } from "react";
 import {
   formatPngRiderPhone,
   normalizePngRiderPhone,
 } from "@/services/png-rider-phone";
 import {
+  Animated,
   ActivityIndicator,
   KeyboardAvoidingView,
   Platform,
+  Pressable,
   ScrollView,
   StyleSheet,
   Text,
@@ -26,6 +29,23 @@ export default function RiderLoginScreen() {
   const [password, setPassword] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [focusedField, setFocusedField] = useState<
+    "phone" | "password" | null
+  >(null);
+  const signInButtonProgress = useRef(new Animated.Value(0)).current;
+  const signInButtonHovered = useRef(false);
+  const signInButtonBackground = signInButtonProgress.interpolate({
+    inputRange: [0, 1],
+    outputRange: ["#dc2626", "#b91c1c"],
+  });
+
+  function animateSignInButton(toValue: number): void {
+    Animated.timing(signInButtonProgress, {
+      toValue,
+      duration: 160,
+      useNativeDriver: false,
+    }).start();
+  }
 
   async function handleSignIn(): Promise<void> {
     if (!phone.trim() || !password) {
@@ -62,28 +82,49 @@ export default function RiderLoginScreen() {
       style={styles.keyboardView}
       behavior={Platform.OS === "ios" ? "padding" : undefined}
     >
+      <View pointerEvents="none" style={styles.watermarkLayer}>
+        <Image
+          contentFit="contain"
+          source={require("../assets/images/joyride-watermark.png")}
+          style={styles.watermarkImage}
+        />
+      </View>
       <ScrollView
         contentContainerStyle={styles.container}
         keyboardShouldPersistTaps="handled"
       >
         <View style={styles.header}>
-          <Text style={styles.logo}>Joy Ride</Text>
-
+          <Image
+            accessibilityLabel="Joy Ride company logo"
+            contentFit="contain"
+            source={require("../assets/images/company-logo.png")}
+            style={styles.logoImage}
+          />
           <Text style={styles.title}>Rider Sign In</Text>
         </View>
 
         <View style={styles.card}>
           <Text style={styles.label}>Phone number</Text>
 
-          <View style={styles.phoneRow}>
-            <Text style={styles.countryCode}>+675</Text>
+          <View
+            style={[
+              styles.phoneRow,
+              focusedField === "phone" && styles.inputFocused,
+            ]}
+          >
+            <View style={styles.countryCodeContainer}>
+              <Text style={styles.countryCode}>+675</Text>
+            </View>
             <TextInput
               accessibilityLabel="Rider mobile number, Papua New Guinea country code +675"
               autoCapitalize="none"
               autoComplete="tel"
               keyboardType="phone-pad"
               onChangeText={(value) => setPhone(formatPngRiderPhone(value))}
+              onFocus={() => setFocusedField("phone")}
+              onBlur={() => setFocusedField(null)}
               placeholder="7000 0000"
+              placeholderTextColor="#94a3b8"
               style={styles.phoneInput}
               value={phone}
             />
@@ -96,9 +137,15 @@ export default function RiderLoginScreen() {
             autoCapitalize="none"
             autoComplete="password"
             onChangeText={setPassword}
+            onFocus={() => setFocusedField("password")}
+            onBlur={() => setFocusedField(null)}
             placeholder="Your password"
+            placeholderTextColor="#94a3b8"
             secureTextEntry
-            style={styles.input}
+            style={[
+              styles.input,
+              focusedField === "password" && styles.inputFocused,
+            ]}
             value={password}
           />
 
@@ -108,23 +155,39 @@ export default function RiderLoginScreen() {
             </Text>
           ) : null}
 
-          <TouchableOpacity
+          <Pressable
             accessibilityRole="button"
             disabled={isSubmitting}
+            onHoverIn={() => {
+              signInButtonHovered.current = true;
+              animateSignInButton(1);
+            }}
+            onHoverOut={() => {
+              signInButtonHovered.current = false;
+              animateSignInButton(0);
+            }}
+            onPressIn={() => animateSignInButton(1)}
+            onPressOut={() =>
+              animateSignInButton(signInButtonHovered.current ? 1 : 0)
+            }
             onPress={() => {
               void handleSignIn();
             }}
-            style={[
-              styles.primaryButton,
-              isSubmitting && styles.disabledButton,
-            ]}
+            style={[styles.primaryButton, isSubmitting && styles.disabledButton]}
           >
-            {isSubmitting ? (
-              <ActivityIndicator color="#ffffff" />
-            ) : (
-              <Text style={styles.primaryButtonText}>Sign In</Text>
-            )}
-          </TouchableOpacity>
+            <Animated.View
+              style={[
+                styles.primaryButtonFill,
+                { backgroundColor: signInButtonBackground },
+              ]}
+            >
+              {isSubmitting ? (
+                <ActivityIndicator color="#ffffff" />
+              ) : (
+                <Text style={styles.primaryButtonText}>Sign In</Text>
+              )}
+            </Animated.View>
+          </Pressable>
 
           <TouchableOpacity
             accessibilityRole="button"
@@ -147,20 +210,31 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: "#f8fafc",
   },
+  watermarkLayer: {
+    ...StyleSheet.absoluteFillObject,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  watermarkImage: {
+    width: "100%",
+    height: "55%",
+    opacity: 0.22,
+  },
   container: {
     flexGrow: 1,
     justifyContent: "center",
-    padding: 24,
+    alignItems: "center",
+    paddingHorizontal: 24,
+    paddingVertical: 36,
   },
   header: {
     alignItems: "center",
     marginBottom: 24,
   },
-  logo: {
-    color: "#0f172a",
-    fontSize: 42,
-    fontWeight: "900",
-    marginBottom: 10,
+  logoImage: {
+    width: 128,
+    height: 128,
+    marginBottom: 16,
   },
   title: {
     color: "#1e293b",
@@ -175,11 +249,14 @@ const styles = StyleSheet.create({
     textAlign: "center",
   },
   card: {
-    backgroundColor: "#ffffff",
+    width: "100%",
+    maxWidth: 440,
+    backgroundColor: "rgba(255, 255, 255, 0.92)",
     borderColor: "#e2e8f0",
-    borderRadius: 18,
+    borderRadius: 24,
     borderWidth: 1,
-    padding: 20,
+    padding: 24,
+    boxShadow: "0px 12px 24px rgba(15, 23, 42, 0.10)",
   },
   label: {
     color: "#334155",
@@ -192,36 +269,50 @@ const styles = StyleSheet.create({
     alignItems: "center",
     borderColor: "#cbd5e1",
     borderWidth: 1,
-    borderRadius: 12,
+    borderRadius: 14,
     marginBottom: 16,
-    minHeight: 56,
+    minHeight: 58,
     backgroundColor: "#ffffff",
   },
+  countryCodeContainer: {
+    alignItems: "center",
+    alignSelf: "stretch",
+    justifyContent: "center",
+    backgroundColor: "#f1f5f9",
+    borderRightColor: "#cbd5e1",
+    borderRightWidth: 1,
+    borderTopLeftRadius: 13,
+    borderBottomLeftRadius: 13,
+    paddingHorizontal: 14,
+  },
   countryCode: {
-    color: "#0f172a",
-    fontSize: 18,
+    color: "#334155",
+    fontSize: 16,
     fontWeight: "700",
-    paddingHorizontal: 12,
   },
   phoneInput: {
     flex: 1,
     minWidth: 0,
-    minHeight: 56,
-    fontSize: 18,
+    minHeight: 58,
+    fontSize: 16,
     color: "#0f172a",
-    paddingHorizontal: 12,
+    paddingHorizontal: 14,
     paddingVertical: 12,
   },
   input: {
     backgroundColor: "#ffffff",
     borderColor: "#cbd5e1",
-    borderRadius: 12,
+    borderRadius: 14,
     borderWidth: 1,
     color: "#0f172a",
     fontSize: 16,
     marginBottom: 16,
-    minHeight: 56,
-    paddingHorizontal: 14,
+    minHeight: 58,
+    paddingHorizontal: 16,
+  },
+  inputFocused: {
+    borderColor: "#dc2626",
+    boxShadow: "0px 0px 0px 3px rgba(220, 38, 38, 0.18)",
   },
   error: {
     color: "#b42318",
@@ -230,11 +321,15 @@ const styles = StyleSheet.create({
     marginBottom: 14,
   },
   primaryButton: {
+    borderRadius: 14,
+    minHeight: 56,
+    overflow: "hidden",
+  },
+  primaryButtonFill: {
     alignItems: "center",
-    backgroundColor: "#2563eb",
-    borderRadius: 12,
     justifyContent: "center",
     minHeight: 56,
+    width: "100%",
   },
   disabledButton: {
     opacity: 0.65,
@@ -246,15 +341,15 @@ const styles = StyleSheet.create({
   },
   secondaryButton: {
     alignItems: "center",
-    borderColor: "#bfdbfe",
-    borderRadius: 12,
+    borderColor: "#fecaca",
+    borderRadius: 14,
     borderWidth: 1,
     justifyContent: "center",
     marginTop: 12,
     minHeight: 52,
   },
   secondaryButtonText: {
-    color: "#1d4ed8",
+    color: "#b91c1c",
     fontSize: 15,
     fontWeight: "800",
   },

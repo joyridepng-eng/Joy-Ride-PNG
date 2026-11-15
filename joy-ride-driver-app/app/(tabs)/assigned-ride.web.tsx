@@ -187,7 +187,6 @@ const styles = StyleSheet.create({
   },
   container: {
     padding: 16,
-    backgroundColor: "#f8fafc",
     minHeight: "100%",
   },
   title: {
