@@ -1,4 +1,3 @@
-import type { Href } from "expo-router";
 import { RiderAuthProvider, useRiderAuth } from "@/contexts/rider-auth-context";
 import { useColorScheme } from "@/hooks/use-color-scheme";
 import {
@@ -30,11 +29,6 @@ function RiderRootNavigator() {
 
     const isAuthenticationRoute =
       firstSegment === "login" || firstSegment === "register";
-
-    if (!session && !isAuthenticationRoute) {
-      router.replace("/login" as Href);
-      return;
-    }
 
     if (session && isAuthenticationRoute) {
       router.replace("/");

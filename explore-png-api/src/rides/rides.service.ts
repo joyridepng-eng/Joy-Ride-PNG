@@ -33,8 +33,8 @@ export class RidesService {
   ) {}
 
   async create(
-    dto: CreateRideDto,
-    rider: {
+    dto: CreateRideDto & { riderName?: string; riderPhone?: string },
+    rider?: {
       id: string;
       fullName: string;
       phone: string;
@@ -46,9 +46,9 @@ export class RidesService {
       const ride = await tx.ride.create({
         data: {
           rideType: dto.rideType,
-          riderId: rider.id,
-          riderName: rider.fullName,
-          riderPhone: rider.phone,
+          riderId: rider?.id,
+          riderName: rider?.fullName ?? dto.riderName?.trim(),
+          riderPhone: rider?.phone ?? dto.riderPhone?.trim(),
 
           locationId:
             dto.locationId === undefined ? undefined : Number(dto.locationId),
@@ -76,7 +76,7 @@ export class RidesService {
               eventType: RideAuditEventType.RIDE_REQUESTED,
               newStatus: RideStatus.REQUESTED,
               actorType: RideAuditActorType.RIDER,
-              actorId: rider.id,
+              actorId: rider?.id ?? null,
             },
           },
         },

@@ -198,3 +198,18 @@ export async function riderFetch(
 
   return response;
 }
+
+export async function riderPublicFetch(
+  path: string,
+  options: RequestInit = {},
+): Promise<Response> {
+  const normalizedPath = path.startsWith("/") ? path : `/${path}`;
+  const headers = new Headers(options.headers);
+
+  headers.set("Accept", "application/json");
+
+  return fetch(`${API_BASE_URL}${normalizedPath}`, {
+    ...options,
+    headers,
+  });
+}

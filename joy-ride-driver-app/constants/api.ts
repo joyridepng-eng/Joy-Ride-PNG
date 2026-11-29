@@ -8,7 +8,14 @@ if (
   throw new Error("Safety Test backend configuration is invalid.");
 }
 
+const normalizedConfiguredApiUrl = configuredApiUrl?.replace(/\/+$/, "");
+const resolvedApiUrl =
+  normalizedConfiguredApiUrl ===
+  "https://explore-png-api.onrender.com"
+    ? "https://joy-ride-png.onrender.com"
+    : normalizedConfiguredApiUrl;
+
 export const API_BASE_URL =
-  configuredApiUrl && configuredApiUrl.length > 0
-    ? configuredApiUrl.replace(/\/+$/, "")
+  resolvedApiUrl && resolvedApiUrl.length > 0
+    ? resolvedApiUrl
     : "https://joy-ride-png.onrender.com";

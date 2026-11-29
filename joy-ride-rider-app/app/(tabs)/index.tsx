@@ -26,7 +26,7 @@ export default function HomeScreen() {
 
     try {
       await signOut();
-      router.replace("/login" as never);
+      router.replace("/");
     } catch {
       setSignOutError("Could not clear the Rider session.");
       setIsSigningOut(false);
@@ -36,45 +36,55 @@ export default function HomeScreen() {
   return (
     <View style={styles.screen}>
       <ScrollView contentContainerStyle={styles.container}>
-        <View style={styles.card}>
-          <Text style={styles.cardTitle}>Current ride</Text>
-          {activeRideRecovery.state.phase === "checking" ? (
-            <Text>Checking your current ride...</Text>
-          ) : activeRideRecovery.state.phase === "error" ? (
-            <>
-              <Text>{activeRideRecovery.state.message}</Text>
+        {session ? (
+          <View style={styles.card}>
+            <Text style={styles.cardTitle}>Current ride</Text>
+            {activeRideRecovery.state.phase === "checking" ? (
+              <Text>Checking your current ride...</Text>
+            ) : activeRideRecovery.state.phase === "error" ? (
+              <>
+                <Text>{activeRideRecovery.state.message}</Text>
+                <TouchableOpacity
+                  onPress={() => {
+                    void activeRideRecovery.refresh();
+                  }}
+                >
+                  <Text>Retry current ride check</Text>
+                </TouchableOpacity>
+              </>
+            ) : activeRideRecovery.state.phase === "active" ? (
               <TouchableOpacity
+                style={styles.secondaryButton}
                 onPress={() => {
-                  void activeRideRecovery.refresh();
+                  if (activeRideRecovery.state.phase === "active") {
+                    router.push({
+                      pathname: "/ride-status",
+                      params: { rideId: activeRideRecovery.state.ride.id },
+                    });
+                  }
                 }}
               >
-                <Text>Retry current ride check</Text>
+                <Text style={styles.secondaryButtonText}>
+                  Resume current ride
+                </Text>
               </TouchableOpacity>
-            </>
-          ) : activeRideRecovery.state.phase === "active" ? (
-            <TouchableOpacity
-              style={styles.secondaryButton}
-              onPress={() => {
-                if (activeRideRecovery.state.phase === "active") {
-                  router.push({
-                    pathname: "/ride-status",
-                    params: { rideId: activeRideRecovery.state.ride.id },
-                  });
-                }
-              }}
-            >
-              <Text style={styles.secondaryButtonText}>Resume current ride</Text>
-            </TouchableOpacity>
-          ) : (
-            <Text>No active ride.</Text>
-          )}
-        </View>
+            ) : (
+              <Text>No active ride.</Text>
+            )}
+          </View>
+        ) : null}
 
         <Text style={styles.logo}>Joy Ride PNG</Text>
 
-        <Text style={styles.sessionText}>Hello, {session?.rider.fullName}</Text>
+        <Text style={styles.sessionText}>
+          {session
+            ? `Hello, ${session.rider.fullName}`
+            : "Request a ride without creating an account"}
+        </Text>
 
-        <Text style={styles.phoneText}>{session?.rider.phone}</Text>
+        {session ? (
+          <Text style={styles.phoneText}>{session.rider.phone}</Text>
+        ) : null}
 
         <View style={styles.card}>
           <Text style={styles.cardTitle}>Your Ride</Text>
@@ -86,19 +96,42 @@ export default function HomeScreen() {
             <Text style={styles.primaryButtonText}>Request a Ride</Text>
           </TouchableOpacity>
 
-          <TouchableOpacity
-            style={styles.secondaryButton}
-            onPress={() => router.push("/ride-status")}
-          >
-            <Text style={styles.secondaryButtonText}>My Ride</Text>
-          </TouchableOpacity>
+          {session ? (
+            <>
+              <TouchableOpacity
+                style={styles.secondaryButton}
+                onPress={() => router.push("/ride-status")}
+              >
+                <Text style={styles.secondaryButtonText}>My Ride</Text>
+              </TouchableOpacity>
 
-          <TouchableOpacity
-            style={styles.secondaryButton}
-            onPress={() => router.push("/receipt")}
-          >
-            <Text style={styles.secondaryButtonText}>Receipt</Text>
-          </TouchableOpacity>
+              <TouchableOpacity
+                style={styles.secondaryButton}
+                onPress={() => router.push("/receipt")}
+              >
+                <Text style={styles.secondaryButtonText}>Receipt</Text>
+              </TouchableOpacity>
+            </>
+          ) : (
+            <>
+              <TouchableOpacity
+                style={styles.secondaryButton}
+                onPress={() => router.push("/login" as never)}
+              >
+                <Text style={styles.secondaryButtonText}>
+                  Sign in to a Rider account
+                </Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={styles.secondaryButton}
+                onPress={() => router.push("/register" as never)}
+              >
+                <Text style={styles.secondaryButtonText}>
+                  Create an optional account
+                </Text>
+              </TouchableOpacity>
+            </>
+          )}
         </View>
 
         {signOutError ? (
@@ -107,23 +140,25 @@ export default function HomeScreen() {
           </Text>
         ) : null}
 
-        <TouchableOpacity
-          accessibilityRole="button"
-          disabled={isSigningOut}
-          onPress={() => {
-            void handleSignOut();
-          }}
-          style={[
-            styles.signOutButton,
-            isSigningOut && styles.signOutButtonDisabled,
-          ]}
-        >
-          {isSigningOut ? (
-            <ActivityIndicator color="#991b1b" />
-          ) : (
-            <Text style={styles.signOutButtonText}>Sign Out</Text>
-          )}
-        </TouchableOpacity>
+        {session ? (
+          <TouchableOpacity
+            accessibilityRole="button"
+            disabled={isSigningOut}
+            onPress={() => {
+              void handleSignOut();
+            }}
+            style={[
+              styles.signOutButton,
+              isSigningOut && styles.signOutButtonDisabled,
+            ]}
+          >
+            {isSigningOut ? (
+              <ActivityIndicator color="#991b1b" />
+            ) : (
+              <Text style={styles.signOutButtonText}>Sign Out</Text>
+            )}
+          </TouchableOpacity>
+        ) : null}
       </ScrollView>
     </View>
   );

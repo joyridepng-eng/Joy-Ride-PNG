@@ -563,7 +563,8 @@ async function approveDriver(driver: RegistryDriver): Promise<void> {
 
             <Text style={styles.formHint}>
               Fields marked with * are required. Complete the licence and
-              emergency-contact fields before approval.
+              emergency-contact fields before approval. The registered phone
+              number is the Driver username; set a password after approval.
             </Text>
 
             <FormField
@@ -764,8 +765,9 @@ async function approveDriver(driver: RegistryDriver): Promise<void> {
                       </Text>
 
                       <Text style={styles.credentialHint}>
-                        Use 12–128 characters. Saving a new password revokes any
-                        existing Driver session.
+                        The registered phone number is the username. Use 12–128
+                        characters; saving a password revokes any existing
+                        Driver session.
                       </Text>
 
                       <FormField

@@ -7,9 +7,11 @@ import { HapticTab } from "@/components/haptic-tab";
 import { IconSymbol } from "@/components/ui/icon-symbol";
 import { Colors } from "@/constants/theme";
 import { useColorScheme } from "@/hooks/use-color-scheme";
+import { useRiderAuth } from "@/contexts/rider-auth-context";
 
 export default function TabLayout() {
   const colorScheme = useColorScheme();
+  const { session } = useRiderAuth();
 
   return (
     <View style={styles.screen}>
@@ -46,8 +48,14 @@ export default function TabLayout() {
             ),
           }}
         />
-        <Tabs.Screen name="ride-status" options={{ title: "My Ride" }} />
-        <Tabs.Screen name="receipt" options={{ title: "Receipt" }} />
+        <Tabs.Screen
+          name="ride-status"
+          options={{ title: "My Ride", href: session ? undefined : null }}
+        />
+        <Tabs.Screen
+          name="receipt"
+          options={{ title: "Receipt", href: session ? undefined : null }}
+        />
         <Tabs.Screen name="explore" options={{ href: null }} />
         <Tabs.Screen name="feedback" options={{ href: null }} />
       </Tabs>

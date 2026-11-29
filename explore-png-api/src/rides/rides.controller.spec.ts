@@ -2,6 +2,7 @@ import { GUARDS_METADATA } from '@nestjs/common/constants';
 import { AdminJwtAuthGuard } from '../admin-auth/guards/admin-jwt-auth/admin-jwt-auth.guard';
 import { DriverJwtAuthGuard } from '../driver-auth/guards/driver-jwt-auth/driver-jwt-auth.guard';
 import { RiderJwtAuthGuard } from '../rider-auth/guards/rider-jwt-auth/rider-jwt-auth.guard';
+import { ThrottlerGuard } from '@nestjs/throttler';
 import { RidesController } from './rides.controller';
 
 describe('RidesController authorization mapping', () => {
@@ -16,6 +17,13 @@ describe('RidesController authorization mapping', () => {
   it('protects fare quoting and ride creation with Rider authentication', () => {
     expect(guardsFor('quote')).toContain(RiderJwtAuthGuard);
     expect(guardsFor('create')).toContain(RiderJwtAuthGuard);
+  });
+
+  it('allows guest booking only through rate-limited endpoints', () => {
+    expect(guardsFor('quoteGuest')).toContain(ThrottlerGuard);
+    expect(guardsFor('createGuest')).toContain(ThrottlerGuard);
+    expect(guardsFor('quoteGuest')).not.toContain(RiderJwtAuthGuard);
+    expect(guardsFor('createGuest')).not.toContain(RiderJwtAuthGuard);
   });
 
   it('protects Rider-owned reads with Rider authentication', () => {

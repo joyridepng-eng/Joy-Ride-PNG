@@ -837,6 +837,42 @@ describe('RidesService', () => {
       expect(createArgument.data).not.toHaveProperty('finalFare');
     });
 
+    it('saves guest contact details without creating a Rider account', async () => {
+      prismaMock.ride.create.mockResolvedValue({
+        ...requestedRide,
+        riderId: null,
+        riderName: 'Guest Rider',
+        riderPhone: '+67570000003',
+      });
+
+      await service.create({
+        rideType: RideType.STANDARD,
+        riderName: 'Guest Rider',
+        riderPhone: '+67570000003',
+        pickupLabel: 'Ela Beach',
+        pickupLatitude: -9.4438,
+        pickupLongitude: 147.1803,
+        dropoffLabel: 'Waigani',
+        dropoffLatitude: -9.4538,
+        dropoffLongitude: 147.2204,
+      });
+
+      const createCalls = prismaMock.ride.create.mock.calls as unknown[][];
+      const createArgument = createCalls[0]?.[0] as {
+        data: {
+          riderId?: string;
+          riderName: string;
+          riderPhone: string;
+          auditEvents: { create: { actorId: string | null } };
+        };
+      };
+
+      expect(createArgument.data.riderId).toBeUndefined();
+      expect(createArgument.data.riderName).toBe('Guest Rider');
+      expect(createArgument.data.riderPhone).toBe('+67570000003');
+      expect(createArgument.data.auditEvents.create.actorId).toBeNull();
+    });
+
     it('returns a ride only when it belongs to the Rider', async () => {
       prismaMock.ride.findFirst.mockResolvedValue({
         ...requestedRide,

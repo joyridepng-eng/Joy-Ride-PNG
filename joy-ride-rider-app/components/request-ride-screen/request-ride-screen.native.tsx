@@ -1,4 +1,9 @@
-import { riderFetch } from "@/services/rider-auth";
+import { useRiderAuth } from "@/contexts/rider-auth-context";
+import { riderFetch, riderPublicFetch } from "@/services/rider-auth";
+import {
+  formatPngRiderPhone,
+  normalizePngRiderPhone,
+} from "@/services/png-rider-phone";
 import * as Location from "expo-location";
 import { router } from "expo-router";
 import { useEffect, useRef, useState } from "react";
@@ -64,7 +69,10 @@ function buildReadableAddress(
 
 export default function RequestRideScreen() {
   const mapRef = useRef<MapView | null>(null);
+  const { session } = useRiderAuth();
 
+  const [guestName, setGuestName] = useState("");
+  const [guestPhone, setGuestPhone] = useState("");
   const [pickupLabel, setPickupLabel] = useState("");
   const [pickupAddress, setPickupAddress] = useState("");
   const [pickupCoordinate, setPickupCoordinate] = useState<LatLng | null>(null);
@@ -110,7 +118,7 @@ export default function RequestRideScreen() {
     quoteTimer = setTimeout(() => {
       void (async () => {
         try {
-          const response = await riderFetch("/rides/quote", {
+          const response = await riderPublicFetch("/rides/guest/quote", {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
@@ -360,6 +368,12 @@ export default function RequestRideScreen() {
   }
 
   async function submitRideRequest() {
+    const guestInternationalPhone = normalizePngRiderPhone(guestPhone);
+    if (!session && (!guestName.trim() || !guestInternationalPhone)) {
+      setMessage("Enter your name and valid 8-digit mobile number after +675.");
+      return;
+    }
+
     if (
       !pickupLabel.trim() ||
       !pickupAddress.trim() ||
@@ -396,31 +410,33 @@ export default function RequestRideScreen() {
       setMessage("");
       setCreatedRideId("");
 
-      const response = await riderFetch("/rides", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
+      const response = await (session ? riderFetch : riderPublicFetch)(
+        session ? "/rides" : "/rides/guest",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            rideType: "STANDARD",
+            pickupLabel: pickupLabel.trim(),
+            pickupAddress: pickupAddress.trim(),
+            pickupLatitude: pickupCoordinate.latitude,
+            pickupLongitude: pickupCoordinate.longitude,
+            dropoffLabel: dropoffLabel.trim(),
+            dropoffAddress: dropoffAddress.trim(),
+            dropoffLatitude: dropoffCoordinate.latitude,
+            dropoffLongitude: dropoffCoordinate.longitude,
+            notes: "Created from Joy Ride Rider App",
+            ...(!session
+              ? {
+                  riderName: guestName.trim(),
+                  riderPhone: guestInternationalPhone,
+                }
+              : {}),
+          }),
         },
-        body: JSON.stringify({
-          rideType: "STANDARD",
-
-          pickupLabel: pickupLabel.trim(),
-          pickupAddress: pickupAddress.trim(),
-
-          pickupLatitude: pickupCoordinate.latitude,
-
-          pickupLongitude: pickupCoordinate.longitude,
-
-          dropoffLabel: dropoffLabel.trim(),
-          dropoffAddress: dropoffAddress.trim(),
-
-          dropoffLatitude: dropoffCoordinate.latitude,
-
-          dropoffLongitude: dropoffCoordinate.longitude,
-
-          notes: "Created from Joy Ride Rider App",
-        }),
-      });
+      );
 
       const data = await response.json();
 
@@ -446,7 +462,7 @@ export default function RequestRideScreen() {
       );
     } catch {
       setMessage(
-        "Could not submit the ride request. Check your internet connection and Rider session.",
+        "Could not submit the ride request. Check your internet connection and try again.",
       );
     } finally {
       setIsSubmitting(false);
@@ -459,6 +475,40 @@ export default function RequestRideScreen() {
       keyboardShouldPersistTaps="handled"
     >
       <Text style={styles.title}>Request a Ride</Text>
+
+      {!session ? (
+        <View style={styles.sectionCard}>
+          <Text style={styles.sectionTitle}>Your contact details</Text>
+          <TextInput
+            style={styles.input}
+            accessibilityLabel="Rider full name"
+            autoCapitalize="words"
+            placeholder="Your full name"
+            value={guestName}
+            onChangeText={setGuestName}
+          />
+          <View style={styles.phoneRow}>
+            <View style={styles.countryCodeBox}>
+              <Text style={styles.countryCodeText}>+675</Text>
+            </View>
+            <TextInput
+              style={styles.phoneInput}
+              accessibilityLabel="Rider mobile number"
+              autoCapitalize="none"
+              keyboardType="phone-pad"
+              placeholder="7000 0000"
+              value={guestPhone}
+              onChangeText={(value) =>
+                setGuestPhone(formatPngRiderPhone(value))
+              }
+            />
+          </View>
+          <Text style={styles.contactHint}>
+            No account or password is needed. The service uses these details to
+            identify your booking.
+          </Text>
+        </View>
+      ) : null}
 
       <View style={styles.sectionCard}>
         <Text style={styles.sectionTitle}>Pickup</Text>
@@ -783,6 +833,13 @@ const styles = StyleSheet.create({
     fontSize: 17,
     fontWeight: "900",
     marginBottom: 10,
+  },
+
+  contactHint: {
+    color: "#64748b",
+    fontSize: 13,
+    lineHeight: 18,
+    marginBottom: 4,
   },
 
   buttonRow: {

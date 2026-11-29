@@ -5,7 +5,10 @@ import {
   fetchActiveRiderRide,
   type ActiveRiderRide,
 } from "../services/rider-active-ride";
-import { subscribeToRiderSession } from "../services/rider-session";
+import {
+  loadRiderSession,
+  subscribeToRiderSession,
+} from "../services/rider-session";
 
 export type ActiveRideRecoveryState =
   | { phase: "checking" }
@@ -36,8 +39,13 @@ export function useActiveRiderRide() {
 
     let result: ActiveRideRecoveryState;
     try {
-      const ride = await fetchActiveRiderRide(controller.signal);
-      result = ride ? { phase: "active", ride } : { phase: "none" };
+      const session = await loadRiderSession();
+      if (!session) {
+        result = { phase: "none" };
+      } else {
+        const ride = await fetchActiveRiderRide(controller.signal);
+        result = ride ? { phase: "active", ride } : { phase: "none" };
+      }
     } catch {
       result = recoveryError;
     }
@@ -60,7 +68,7 @@ export function useActiveRiderRide() {
       focused.current = true;
       void refresh();
 
-      const appState = AppState.addEventListener("change", next => {
+      const appState = AppState.addEventListener("change", (next) => {
         if (next === "active") void refresh();
       });
 

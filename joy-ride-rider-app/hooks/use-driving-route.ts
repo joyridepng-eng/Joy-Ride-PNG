@@ -4,11 +4,7 @@ import {
   useRef,
   useState,
 } from 'react';
-
-const API_BASE_URL = (
-  process.env.EXPO_PUBLIC_API_BASE_URL ??
-  'https://joy-ride-png.onrender.com'
-).replace(/\/+$/, '');
+import { API_BASE_URL } from '@/constants/api';
 
 const DEFAULT_ROUTE_REFRESH_INTERVAL_MS = 15000;
 
