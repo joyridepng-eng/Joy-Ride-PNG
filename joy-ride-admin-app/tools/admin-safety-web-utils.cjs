@@ -3,7 +3,7 @@ const { Buffer: NodeBuffer } = require('node:buffer');
 const path = require('node:path');
 const nodeCrypto = require('node:crypto');
 const TEST_API = 'https://joyride-safety-test-api.onrender.com';
-const PRODUCTION_API = 'explore-png-api.onrender.com';
+const PRODUCTION_API = 'joy-ride-png.onrender.com';
 const sha = (bytes) => nodeCrypto.createHash('sha256').update(bytes).digest('hex');
 const normal = (bytes) => NodeBuffer.from(bytes.toString('utf8').replace(/\r\n/g, '\n'));
 function check(ok) { if (!ok) throw new Error('Guard failed.'); }

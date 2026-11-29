@@ -7,7 +7,7 @@ services:
     startCommand: npm run deploy:start
     envVars:
       - key: CORS_ORIGINS
-        value: https://joy-ride-rider-web.onrender.com,https://joy-ride-driver-web.onrender.com
+        value: https://joy-ride-rider-web.onrender.com,https://joy-ride-driver-web.onrender.com,https://joy-ride-admin-web.onrender.com
       - key: DATABASE_URL
         sync: false
       - key: ADMIN_JWT_SECRET

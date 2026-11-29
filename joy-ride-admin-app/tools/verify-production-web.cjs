@@ -8,7 +8,7 @@ const root = path.dirname(path.dirname(path.resolve(process.argv[1])));
 const wrap = require("../config/with-production-web.cjs");
 const core = require("./production-web-core.cjs");
 const env = {
-  EXPO_PUBLIC_JOYRIDE_WEB_PRODUCTION: "1", EXPO_PUBLIC_API_BASE_URL: "https://explore-png-api.onrender.com",
+  EXPO_PUBLIC_JOYRIDE_WEB_PRODUCTION: "1", EXPO_PUBLIC_API_BASE_URL: "https://joy-ride-png.onrender.com",
   EXPO_PUBLIC_JOYRIDE_WEB_ORIGIN: "https://joyride-ci.invalid", EXPO_NO_DOTENV: "1",
 };
 const keys = [...Object.keys(env), "EXPO_PUBLIC_JOYRIDE_WEB_SAFETY_TEST", "EXPO_PUBLIC_JOYRIDE_VARIANT", "EAS_BUILD_PROFILE", "EAS_BUILD", "EXPO_PUBLIC_GOOGLE_MAPS_API_KEY", "EXPO_PUBLIC_SAFETY_TEST_GOOGLE_MAPS_API_KEY", "JOYRIDE_PRODUCTION_WEB_MAPS_KEY"];

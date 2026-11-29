@@ -50,7 +50,7 @@
         "credentialsSource": "remote"
       },
       "env": {
-        "EXPO_PUBLIC_API_BASE_URL": "https://explore-png-api.onrender.com",
+        "EXPO_PUBLIC_API_BASE_URL": "https://joy-ride-png.onrender.com",
         "EXPO_NO_DOTENV": "1"
       }
     }

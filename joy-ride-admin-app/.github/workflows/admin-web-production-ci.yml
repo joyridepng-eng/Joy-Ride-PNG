@@ -41,6 +41,6 @@ jobs:
       - name: Export production website with synthetic origin and no key
         env:
           EXPO_PUBLIC_JOYRIDE_WEB_PRODUCTION: "1"
-          EXPO_PUBLIC_API_BASE_URL: "https://explore-png-api.onrender.com"
+          EXPO_PUBLIC_API_BASE_URL: "https://joy-ride-png.onrender.com"
           EXPO_PUBLIC_JOYRIDE_WEB_ORIGIN: "https://joyride-ci.invalid"
         run: node tools/build-production-web.cjs --key-free-check

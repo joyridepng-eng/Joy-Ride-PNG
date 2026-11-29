@@ -7,7 +7,7 @@ if (
   !api ||
   (production
     ? Boolean(process.env.EXPO_PUBLIC_JOYRIDE_VARIANT) ||
-      !/^https:\/\/explore-png-api[.]onrender[.]com$/.test(api)
+      !/^https:\/\/joy-ride-png[.]onrender[.]com$/.test(api)
     : test
       ? process.env.EXPO_PUBLIC_JOYRIDE_VARIANT !== "safety-test" ||
         !/^https:\/\/joyride-safety-test-api[.]onrender[.]com$/.test(api)

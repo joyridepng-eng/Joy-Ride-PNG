@@ -11,4 +11,4 @@ if (
 export const API_BASE_URL =
   configuredApiUrl && configuredApiUrl.length > 0
     ? configuredApiUrl.replace(/\/+$/, "")
-    : "https://explore-png-api.onrender.com";
+    : "https://joy-ride-png.onrender.com";

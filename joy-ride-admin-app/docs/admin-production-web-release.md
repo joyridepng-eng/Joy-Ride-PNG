@@ -14,7 +14,7 @@ Build environment:
 - EXPO_NO_DOTENV=1
 - EXPO_NO_TELEMETRY=1
 - EXPO_PUBLIC_JOYRIDE_WEB_PRODUCTION=1
-- EXPO_PUBLIC_API_BASE_URL=https://explore-png-api.onrender.com
+- EXPO_PUBLIC_API_BASE_URL=https://joy-ride-png.onrender.com
 - EXPO_PUBLIC_JOYRIDE_WEB_ORIGIN: actual approved HTTPS origin, without trailing slash, port or path; do not guess the assigned domain
 - JOYRIDE_PRODUCTION_WEB_MAPS_KEY: separate production browser Maps key, entered privately in Render; website restrictions must permit only the exact approved site and API restrictions must permit Maps JavaScript API
 
@@ -24,7 +24,7 @@ The browser key is deliberately published in /__joyride/maps-config because Goog
 
 ## Hosting and backend gates
 
-Before allowing production login: establish the assigned HTTPS origin; restrict the browser key; add the exact origin to the backend's reviewed CORS allowlist; verify unauthenticated preflights for login, authenticated reads and incident writes. Do not use wildcard CORS. These checks and changes are still pending.
+The approved Admin origin is `https://joy-ride-admin-web.onrender.com`; it is included as an exact origin in the API CORS configuration. Before allowing production login, deploy that backend configuration, restrict the browser key, and verify unauthenticated preflights for login, authenticated reads and incident writes. Do not use wildcard CORS. Live deployment and those checks are still pending.
 
 Render redirect/rewrite: /* -> /index.html, action Rewrite. Existing files are served before the fallback. Verify direct links and refresh on login, inbox, emergency and feedback routes.
 

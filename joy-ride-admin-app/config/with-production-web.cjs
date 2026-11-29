@@ -1,4 +1,4 @@
-const API = "https://explore-png-api.onrender.com";
+const API = "https://joy-ride-png.onrender.com";
 function validOrigin(value) {
   if (typeof value !== "string") return false;
   try {

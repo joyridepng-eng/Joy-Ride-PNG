@@ -14,7 +14,7 @@ export const environmentValidationSchema = Joi.object({
     .required(),
 
   CORS_ORIGINS: Joi.string().default(
-    'http://localhost:3000,http://localhost:8081,http://localhost:19006,https://joy-ride-rider-web.onrender.com,https://joy-ride-driver-web.onrender.com',
+    'http://localhost:3000,http://localhost:8081,http://localhost:19006,https://joy-ride-rider-web.onrender.com,https://joy-ride-driver-web.onrender.com,https://joy-ride-admin-web.onrender.com',
   ),
 
   LOG_LEVEL: Joi.string()

@@ -1,4 +1,4 @@
-const PRODUCTION_API = "https://explore-png-api.onrender.com";
+const PRODUCTION_API = "https://joy-ride-png.onrender.com";
 const EXPECTED_PACKAGE = "com.explorepng.joyride.driver";
 module.exports = (previous) => (args) => {
   if (process.env.EAS_BUILD_PROFILE !== "pilot-production") return previous(args);

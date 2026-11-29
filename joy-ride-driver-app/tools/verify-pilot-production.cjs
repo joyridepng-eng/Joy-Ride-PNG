@@ -18,7 +18,7 @@ try {
   assert.equal(profile.developmentClient, false);
   assert.equal(profile.autoIncrement, true);
   assert.equal(profile.extends, undefined);
-  assert.deepEqual(profile.env, { EXPO_PUBLIC_API_BASE_URL: "https://explore-png-api.onrender.com", EXPO_NO_DOTENV: "1" });
+  assert.deepEqual(profile.env, { EXPO_PUBLIC_API_BASE_URL: "https://joy-ride-png.onrender.com", EXPO_NO_DOTENV: "1" });
   assert.equal(eas.build.production.environment, "production");
   assert.equal(eas.build["safety-test"].environment, "preview");
   const original = JSON.parse(fs.readFileSync(path.join(root, "app.json"), "utf8")).expo;
@@ -36,7 +36,7 @@ try {
   assert.equal(JSON.stringify(original), sourceBefore);
   const invalid = [
     { EXPO_PUBLIC_API_BASE_URL: "https://joyride-safety-test-api.onrender.com" },
-    { EXPO_PUBLIC_API_BASE_URL: "https://explore-png-api.onrender.com/" },
+    { EXPO_PUBLIC_API_BASE_URL: "https://joy-ride-png.onrender.com/" },
     { EXPO_PUBLIC_API_BASE_URL: "" },
     { EXPO_PUBLIC_GOOGLE_MAPS_API_KEY: "" },
     { EXPO_PUBLIC_GOOGLE_MAPS_API_KEY: "   " },

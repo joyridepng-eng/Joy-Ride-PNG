@@ -10,4 +10,4 @@ if (
 
 export const API_BASE_URL =
   configuredApiBaseUrl ||
-  "https://explore-png-api.onrender.com";
+  "https://joy-ride-png.onrender.com";

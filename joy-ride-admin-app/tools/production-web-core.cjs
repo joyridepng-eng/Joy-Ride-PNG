@@ -2,7 +2,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { validOrigin } = require("../config/with-production-web.cjs");
 const { listFiles, blockedFile } = require("./admin-safety-web-utils.cjs");
-const API = "https://explore-png-api.onrender.com";
+const API = "https://joy-ride-png.onrender.com";
 function check(value) { if (!value) throw new Error("Production web guard failed."); }
 function settings(env, requireKey) {
   check(env.EXPO_PUBLIC_JOYRIDE_WEB_PRODUCTION === "1");

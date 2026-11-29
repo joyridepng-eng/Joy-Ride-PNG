@@ -7,7 +7,7 @@ import {
 
 const API_BASE_URL = (
   process.env.EXPO_PUBLIC_API_BASE_URL ??
-  'https://explore-png-api.onrender.com'
+  'https://joy-ride-png.onrender.com'
 ).replace(/\/+$/, '');
 
 const DEFAULT_ROUTE_REFRESH_INTERVAL_MS = 15000;

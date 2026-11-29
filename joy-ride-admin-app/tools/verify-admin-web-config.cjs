@@ -45,7 +45,7 @@ try {
   assert.equal(api(localValues), "http://localhost:3000");
   assert.throws(() => api({ ...localValues, EXPO_PUBLIC_API_BASE_URL: "http://127.0.0.1:3000" }));
   assert.throws(() => api({ ...localValues, EXPO_PUBLIC_JOYRIDE_WEB_SAFETY_TEST: "1" }));
-  for (const change of [{ EXPO_PUBLIC_JOYRIDE_VARIANT: undefined }, { EXPO_PUBLIC_API_BASE_URL: "https://explore-png-api.onrender.com" }, { EXPO_PUBLIC_API_BASE_URL: undefined }]) {
+  for (const change of [{ EXPO_PUBLIC_JOYRIDE_VARIANT: undefined }, { EXPO_PUBLIC_API_BASE_URL: "https://joy-ride-png.onrender.com" }, { EXPO_PUBLIC_API_BASE_URL: undefined }]) {
     const invalid = { ...values, ...change }; environment(invalid);
     assert.throws(() => resolve({ config: original }));
     assert.throws(() => api(invalid));

@@ -5,7 +5,7 @@ const vm = require("node:vm");
 const ts = require("typescript");
 const root = path.dirname(path.dirname(path.resolve(process.argv[1])));
 const TEST_API = "https://joyride-safety-test-api.onrender.com";
-const PRODUCTION_API = "https://explore-png-api.onrender.com";
+const PRODUCTION_API = "https://joy-ride-png.onrender.com";
 const keys = ["EXPO_PUBLIC_JOYRIDE_VARIANT", "EXPO_PUBLIC_API_BASE_URL", "EXPO_PUBLIC_GOOGLE_MAPS_API_KEY", "EXPO_PUBLIC_SAFETY_TEST_GOOGLE_MAPS_API_KEY", "EAS_BUILD_PROFILE"];
 const saved = Object.fromEntries(keys.map((key) => [key, process.env[key]]));
 const resolve = require(path.join(root, "app.config.js"));
